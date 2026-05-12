@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#cbc3d7",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#006e6e",
+                        "on-secondary-fixed": "#002020",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#fbbc00",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#521bbc",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-surface": "#2e3132",
+                        "inverse-primary": "#cfbdff",
+                        "on-primary-fixed": "#22005d",
+                        "surface-variant": "#e1e3e4",
+                        "secondary": "#006a6a",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#edeeef",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#90efef",
+                        "on-surface-variant": "#494454",
+                        "on-surface": "#191c1d",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed-dim": "#76d6d5",
+                        "outline": "#7a7486",
+                        "primary-fixed": "#e9ddff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdfa0",
+                        "on-tertiary-fixed": "#261a00",
+                        "primary-container": "#4800b2",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-fixed-dim": "#cfbdff",
+                        "primary": "#2f007a",
+                        "on-tertiary-container": "#d49f00",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "tertiary": "#342400",
+                        "on-primary-container": "#b297ff",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "tertiary-container": "#4f3900",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-tint": "#6b3dd4",
+                        "background": "#f8f9fa",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#93f2f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "padding-card": "16px",
+                        "margin-page": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "gutter-grid": "12px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Poppins"],
+                        "headline-lg": ["Poppins"],
+                        "headline-xl": ["Poppins"],
+                        "label-lg": ["Poppins"],
+                        "body-md": ["Poppins"],
+                        "headline-md": ["Poppins"],
+                        "body-lg": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-scale:active {
+            transform: scale(0.95);
+            transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background min-h-screen flex flex-col items-center justify-center">
+<!-- Suppression of Nav Shell as per "Linear/Transactional" rule -->
+<main class="w-full max-w-[400px] px-margin-page flex flex-col items-center">
+<!-- Branding Section -->
+<div class="mb-stack-lg text-center flex flex-col items-center">
+<div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center mb-stack-md shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[40px]" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">TikTok Student Portal</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your academic journey with ease.</p>
+</div>
+<!-- Login Form Card -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/30 shadow-sm">
+<form class="flex flex-col gap-stack-md">
+<!-- Email Field -->
+<div class="relative">
+<label class="font-label-lg text-label-lg text-on-surface-variant mb-1 block" for="email">Student Email</label>
+<div class="relative group">
+<input class="w-full h-12 bg-surface rounded-lg border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 transition-all font-body-md text-body-md px-3 placeholder:text-outline" id="email" placeholder="name@university.edu" type="email"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline group-focus-within:text-primary" data-icon="mail">mail</span>
+</div>
+</div>
+<!-- Password Field -->
+<div class="relative">
+<div class="flex justify-between items-center mb-1">
+<label class="font-label-lg text-label-lg text-on-surface-variant block" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<input class="w-full h-12 bg-surface rounded-lg border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 transition-all font-body-md text-body-md px-3 placeholder:text-outline" id="password" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline group-focus-within:text-primary" data-icon="lock">lock</span>
+</div>
+<!-- Subtle Error State Example (Hidden by default) -->
+<div class="mt-2 flex items-center gap-1 text-error hidden">
+<span class="material-symbols-outlined text-[16px]" data-icon="error">error</span>
+<p class="font-label-sm text-label-sm">Invalid credentials. Please try again.</p>
+</div>
+</div>
+<!-- Remember Me Toggle -->
+<div class="flex items-center gap-2 py-1">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20 cursor-pointer" id="remember" type="checkbox"/>
+<label class="font-body-md text-body-md text-on-surface-variant cursor-pointer select-none" for="remember">Remember me</label>
+</div>
+<!-- Sign In Button -->
+<button class="w-full h-12 bg-primary text-on-primary font-label-lg text-label-lg rounded-full shadow-sm hover:brightness-110 active-scale transition-all mt-stack-sm flex items-center justify-center gap-2" type="submit">
+                    Sign In
+                    <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Footer Actions -->
+<div class="mt-stack-lg text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                New student? 
+                <a class="text-primary font-label-lg text-label-lg hover:underline ml-1" href="#">Request Access</a>
+</p>
+</div>
+<!-- Illustration (Asymmetric/Bento style decorative element) -->
+<div class="mt-12 w-full grid grid-cols-2 gap-3 opacity-60 grayscale hover:grayscale-0 transition-all duration-700">
+<div class="h-24 bg-secondary-container rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sophisticated digital abstract illustration representing university life with stylized books, graduation caps, and digital connections. The visual uses a palette of soft teals and deep purples on a clean white background. High-key lighting creates a modern, academic, and energetic atmosphere consistent with a student-focused digital portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL3dLLWRZMgCgKW0IuUGKJNA3v-fjHb89u_PRGBNrFs70srGFbZTCdwDoAcHbdcg8I6AKyhqU1K8Gd89FplnrmlqHz0DpXydlp76pPqpTszCEVeSrsWdC-OuJMhm0iMJNmOUE-SBQO5Ijcp5kRZBh7fp_Buc462I2LTE3dI2-HAx3z7O70--LOlA37RdHDdJKhx_GtayLW5-KgMAGsoIhKTPINGatWrQIU6u81bUuIXWLv2tfIA8Z8ev7s2Z3h-tIguNvMEzEfMNM"/>
+</div>
+<div class="h-24 bg-tertiary-container rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An artistic high-angle shot of a minimalist workstation featuring a sleek tablet displaying colorful charts and a neat stack of textbooks. The lighting is crisp and natural, highlighting a clean and organized academic environment. The color scheme is dominated by white space with vibrant accents of deep purple and amber, evoking a sense of disciplined ambition and modern scholarship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHNlD9DvnR1BIUQuN6jKF23Db4Gh4hFcQ6YTcCtH8SFS5CTq_vq0Ky_R1tYPy3z7HOYE5r93A_0d-AGsJOtnveOB4EAxd21iY42Fkyc8C7cbuDlgnMKuM4tsnBzh7-SHJZwxn8947hq4zYcbZKKbbdrIdCrZ3RPJCe7q0F1MElRPENwXscqAaQ9s31bhW2fOjnz0T6yWN4KEAyI9084R5M5iT154IFuaQXPxsPLMBwPFez9NJDhogxdR143tw_qCAYrxzVa0t73Ek"/>
+</div>
+</div>
+</main>
+<!-- Content-specific attribution -->
+<footer class="mt-auto py-8">
+<p class="font-label-sm text-label-sm text-outline">© 2024 TikTok for Education. Corporate Edition.</p>
+</footer>
+</body></html>

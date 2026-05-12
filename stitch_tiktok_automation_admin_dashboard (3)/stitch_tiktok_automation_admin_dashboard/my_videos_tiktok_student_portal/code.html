@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#cbc3d7",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#006e6e",
+                    "on-secondary-fixed": "#002020",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#fbbc00",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#521bbc",
+                    "surface-container-high": "#e7e8e9",
+                    "inverse-surface": "#2e3132",
+                    "inverse-primary": "#cfbdff",
+                    "on-primary-fixed": "#22005d",
+                    "surface-variant": "#e1e3e4",
+                    "secondary": "#006a6a",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#edeeef",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary-container": "#90efef",
+                    "on-surface-variant": "#494454",
+                    "on-surface": "#191c1d",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed-dim": "#76d6d5",
+                    "outline": "#7a7486",
+                    "primary-fixed": "#e9ddff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdfa0",
+                    "on-tertiary-fixed": "#261a00",
+                    "primary-container": "#4800b2",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-highest": "#e1e3e4",
+                    "primary-fixed-dim": "#cfbdff",
+                    "primary": "#2f007a",
+                    "on-tertiary-container": "#d49f00",
+                    "on-secondary-fixed-variant": "#004f4f",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "tertiary": "#342400",
+                    "on-primary-container": "#b297ff",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "tertiary": "#342400",
+                    "on-tertiary-container": "#d49f00",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-tint": "#6b3dd4",
+                    "background": "#f8f9fa",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-fixed": "#93f2f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "padding-card": "16px",
+                    "margin-page": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "gutter-grid": "12px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Poppins"],
+                    "headline-lg": ["Poppins"],
+                    "headline-xl": ["Poppins"],
+                    "label-lg": ["Poppins"],
+                    "body-md": ["Poppins"],
+                    "headline-md": ["Poppins"],
+                    "body-lg": ["Poppins"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top-0 sticky z-40">
+<div class="flex justify-between items-center w-full px-margin-page h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Creator Hub</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-lg overflow-hidden">
+<img alt="JC" class="w-full h-full object-cover" data-alt="A professional studio portrait of a young male content creator with clean lighting and a minimalist soft gray background. He is wearing a modern deep purple polo shirt, reflecting a scholarly and ambitious personality. The image has a crisp, high-resolution aesthetic suitable for a high-end digital dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx5sRIskaBOmvGREH8WGsQgyGBgLaYBdqNtU48Cagrn5bSDrw4V4a9C_UgzI1qdwHQfjRq0mlsZbh9IjTKIz92XnlPBXfZB2iNDy_TTEcqmuWX9SmuUUg_snLfEs36WmkXKJcPWX5-1WGbHM4YJBxQ6jFKTxxM1agmx7mt26NOmtVH4YQRYIs28BFbEAdJQAgEr71YKXt1_dkdzlb13w6WWqhuCDf3Bvju104tq9Q9iwxFio4EBpPMC4TR0btZWXP6D5HUuu5-EnE"/>
+</div>
+</div>
+</header>
+<main class="px-margin-page mt-stack-lg">
+<!-- Filter Bar Section -->
+<section class="space-y-stack-md mb-stack-lg">
+<!-- Niche Filters -->
+<div class="flex items-center gap-stack-sm overflow-x-auto pb-1 no-scrollbar">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-lg whitespace-nowrap">All Niches</button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full font-label-lg border border-outline-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">Tech</button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full font-label-lg border border-outline-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">Food</button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full font-label-lg border border-outline-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">Lifestyle</button>
+</div>
+<div class="grid grid-cols-2 gap-stack-md">
+<!-- Status Picker -->
+<div class="relative">
+<select class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 font-body-md text-on-surface-variant focus:border-primary focus:ring-0 appearance-none">
+<option>All Status</option>
+<option>Pending</option>
+<option>Paid</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+<!-- Month Picker -->
+<div class="relative">
+<select class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 font-body-md text-on-surface-variant focus:border-primary focus:ring-0 appearance-none">
+<option>October 2023</option>
+<option>September 2023</option>
+<option>August 2023</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-outline" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+</section>
+<!-- Grouped List Container -->
+<section class="space-y-stack-lg">
+<!-- Date Group 1 -->
+<div>
+<h3 class="font-label-lg text-on-surface-variant mb-stack-sm px-1">Oct 25, 2023</h3>
+<div class="space-y-stack-sm">
+<!-- Video Item Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1 max-w-[70%]">
+<span class="w-fit bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded font-label-sm uppercase tracking-wider">Tech</span>
+<span class="font-body-md text-primary truncate hover:underline cursor-pointer">tiktok.com/@creator/v/12345...</span>
+<span class="font-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                                    14:20 PM
+                                </span>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">PKR 100</p>
+<span class="inline-flex items-center px-2 py-1 rounded-lg bg-on-secondary-container/10 text-on-secondary-container font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Paid
+                                </span>
+</div>
+</div>
+</div>
+<!-- Video Item Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1 max-w-[70%]">
+<span class="w-fit bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-sm uppercase tracking-wider">Food</span>
+<span class="font-body-md text-primary truncate">tiktok.com/@creator/v/98765...</span>
+<span class="font-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                                    09:45 AM
+                                </span>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">PKR 100</p>
+<span class="inline-flex items-center px-2 py-1 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="pending">pending</span>
+                                    Pending
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Date Group 2 -->
+<div>
+<h3 class="font-label-lg text-on-surface-variant mb-stack-sm px-1">Oct 24, 2023</h3>
+<div class="space-y-stack-sm">
+<!-- Video Item Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col gap-2 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1 max-w-[70%]">
+<span class="w-fit bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded font-label-sm uppercase tracking-wider">Tech</span>
+<span class="font-body-md text-primary truncate">tiktok.com/@creator/v/55443...</span>
+<span class="font-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                                    18:12 PM
+                                </span>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-surface">PKR 100</p>
+<span class="inline-flex items-center px-2 py-1 rounded-lg bg-on-secondary-container/10 text-on-secondary-container font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Paid
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB for frequent student action - hidden in this context as per rules but noted for system completeness -->
+<!-- Suppressed based on "Relevance Check" logic for the Videos list screen -->
+<!-- BottomNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-2 pb-safe z-50 shadow-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm text-label-sm">Upload</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed rounded-xl px-3 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="video_library" data-weight="fill" style="font-variation-settings: 'FILL' 1;">video_library</span>
+<span class="font-label-sm text-label-sm">Videos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">Payments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+</nav>
+</body></html>

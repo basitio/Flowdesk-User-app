@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#cbc3d7",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#006e6e",
+                        "on-secondary-fixed": "#002020",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#fbbc00",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#521bbc",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-surface": "#2e3132",
+                        "inverse-primary": "#cfbdff",
+                        "on-primary-fixed": "#22005d",
+                        "surface-variant": "#e1e3e4",
+                        "secondary": "#006a6a",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#edeeef",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#90efef",
+                        "on-surface-variant": "#494454",
+                        "on-surface": "#191c1d",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed-dim": "#76d6d5",
+                        "outline": "#7a7486",
+                        "primary-fixed": "#e9ddff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdfa0",
+                        "on-tertiary-fixed": "#261a00",
+                        "primary-container": "#4800b2",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-fixed-dim": "#cfbdff",
+                        "primary": "#2f007a",
+                        "on-tertiary-container": "#d49f00",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "tertiary": "#342400",
+                        "on-primary-container": "#b297ff",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "tertiary": "#342400",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-tint": "#6b3dd4",
+                        "background": "#f8f9fa",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#93f2f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "padding-card": "16px",
+                        "margin-page": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "gutter-grid": "12px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Poppins"],
+                        "headline-lg": ["Poppins"],
+                        "headline-xl": ["Poppins"],
+                        "label-lg": ["Poppins"],
+                        "body-md": ["Poppins"],
+                        "headline-md": ["Poppins"],
+                        "body-lg": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0 w-full z-50 h-16 flex justify-between items-center px-margin-page">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Creator Hub</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold overflow-hidden border border-outline-variant">
+            JC
+        </div>
+</header>
+<!-- Content Canvas -->
+<main class="pt-24 px-margin-page max-w-lg mx-auto">
+<section class="space-y-stack-lg">
+<!-- Step 1: Niche Selection -->
+<div class="space-y-stack-md">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold">1</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Select Niche</h2>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-grid bg-surface-container-low p-1.5 rounded-xl border border-outline-variant">
+<button class="flex flex-col items-center justify-center py-stack-md rounded-lg bg-primary-container text-on-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">functions</span>
+<span class="font-label-sm text-label-sm">Math</span>
+</button>
+<button class="flex flex-col items-center justify-center py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">science</span>
+<span class="font-label-sm text-label-sm">Science</span>
+</button>
+<button class="flex flex-col items-center justify-center py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">history_edu</span>
+<span class="font-label-sm text-label-sm">History</span>
+</button>
+<button class="flex flex-col items-center justify-center py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span class="font-label-sm text-label-sm">Literature</span>
+</button>
+</div>
+</div>
+<!-- Step 2: TikTok Link Input -->
+<div class="space-y-stack-md">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold">2</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Content Link</h2>
+</div>
+<div class="relative group">
+<input class="w-full h-14 pl-4 pr-24 bg-white border border-outline-variant rounded-xl focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-body-md font-body-md placeholder:text-outline" placeholder="Paste your TikTok video link here" type="text"/>
+<button class="absolute right-2 top-2 h-10 px-4 bg-secondary text-on-secondary rounded-lg font-label-lg text-label-lg active:scale-95 transition-all">
+                        Paste
+                    </button>
+</div>
+<p class="text-on-surface-variant text-label-sm font-label-sm pl-1">Ensure the video is public and academic in nature.</p>
+</div>
+<!-- Step 3: Summary & Preview -->
+<div class="space-y-stack-md">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold">3</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Upload Summary</h2>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
+<div class="aspect-video w-full relative">
+<img alt="Video Preview" class="w-full h-full object-cover" data-alt="A clean, cinematic close-up of a high-end smartphone screen showing a vibrant educational TikTok video. The background is a soft-focus minimalist study space with warm ambient lighting. The color palette is composed of soft grays and deep purples, creating a modern, scholarly yet kinetic mood. Lighting is diffused and professional, emphasizing a premium digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNWVu3uxaRlGP1FEvEbNJDzlXZXmlymg-wR2rqrDpum0BmzM4a1cVCf2IXKr3ExOVBQZE78nfPhsuLfXdkAdbiHFQnwMih4O-vB4O7O3PAOzXi3wR-VvpYkUDmKg6aBkQ3vi-XNkq6qvDjuwxGolfrJSSPUWmXELVWaegfdOvPOx-DOpv1oC6XbIfCr2_j746uHGoQV1IhhjonncnIMCGarZW6ToSVTPexwomHn6t57J83-jUeRzW0bTc3cUGIqTeJTlRAuFo0yNI"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="p-padding-card space-y-stack-md">
+<div class="flex justify-between items-start">
+<div>
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full text-label-sm font-label-sm">Math</span>
+<h3 class="font-body-lg text-body-lg font-bold mt-2">Calculus Basics: Part 1</h3>
+</div>
+<div class="text-right">
+<span class="text-on-tertiary-container font-headline-md text-headline-md block">PKR 100</span>
+<span class="text-outline text-label-sm font-label-sm">Estimated Reward</span>
+</div>
+</div>
+<div class="flex gap-gutter-grid pt-stack-sm border-t border-outline-variant">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-label-sm text-label-sm">Oct 24, 2023</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-sm text-label-sm">14:30 PM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Upload Button -->
+<button class="w-full h-16 bg-primary text-on-primary rounded-2xl font-headline-md text-headline-md flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-all mt-stack-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+                Upload
+            </button>
+<p class="text-center text-outline text-label-sm font-label-sm pb-stack-lg">
+                By uploading, you agree to our Content Creator Terms &amp; Conditions.
+            </p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline flex justify-around items-center px-2 pb-safe z-50 shadow-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed rounded-xl px-3 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-sm text-label-sm">Upload</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-label-sm text-label-sm">Videos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm">Payments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+</nav>
+</body></html>

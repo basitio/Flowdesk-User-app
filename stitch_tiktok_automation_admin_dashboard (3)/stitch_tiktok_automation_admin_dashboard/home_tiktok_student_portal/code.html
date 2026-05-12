@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creator Hub - Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#cbc3d7",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#006e6e",
+                      "on-secondary-fixed": "#002020",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#fbbc00",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#521bbc",
+                      "surface-container-high": "#e7e8e9",
+                      "inverse-surface": "#2e3132",
+                      "inverse-primary": "#cfbdff",
+                      "on-primary-fixed": "#22005d",
+                      "surface-variant": "#e1e3e4",
+                      "secondary": "#006a6a",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#edeeef",
+                      "surface-container-low": "#f3f4f5",
+                      "secondary-container": "#90efef",
+                      "on-surface-variant": "#494454",
+                      "on-surface": "#191c1d",
+                      "surface": "#f8f9fa",
+                      "secondary-fixed-dim": "#76d6d5",
+                      "outline": "#7a7486",
+                      "primary-fixed": "#e9ddff",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#ffdfa0",
+                      "on-tertiary-fixed": "#261a00",
+                      "primary-container": "#4800b2",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "surface-container-highest": "#e1e3e4",
+                      "primary-fixed-dim": "#cfbdff",
+                      "primary": "#2f007a",
+                      "on-tertiary-container": "#d49f00",
+                      "on-secondary-fixed-variant": "#004f4f",
+                      "on-primary": "#ffffff",
+                      "on-background": "#191c1d",
+                      "tertiary": "#342400",
+                      "on-primary-container": "#b297ff",
+                      "on-tertiary-fixed-variant": "#5c4300",
+                      "tertiary-container": "#4f3900",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-tint": "#6b3dd4",
+                      "background": "#f8f9fa",
+                      "surface-bright": "#f8f9fa",
+                      "secondary-fixed": "#93f2f2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "padding-card": "16px",
+                      "margin-page": "16px",
+                      "stack-sm": "8px",
+                      "stack-lg": "24px",
+                      "gutter-grid": "12px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "headline-xl": ["Poppins"],
+                      "label-lg": ["Poppins"],
+                      "body-md": ["Poppins"],
+                      "headline-md": ["Poppins"],
+                      "body-lg": ["Poppins"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .chart-bar { transition: height 0.6s ease; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0 w-full z-40">
+<div class="flex justify-between items-center w-full px-margin-page h-16">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors p-2 rounded-full">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Creator Hub</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-label-lg">
+                JC
+            </div>
+</div>
+</header>
+<main class="pt-20 px-margin-page max-w-screen-xl mx-auto">
+<!-- Greeting & Streak Section -->
+<section class="flex flex-col md:flex-row md:items-center justify-between mb-stack-lg gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Assalam o Alaikum, Student Name 👋</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Here is your academic progress overview for today.</p>
+</div>
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl flex items-center gap-2 self-start md:self-center shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-lg text-label-lg">🔥 5 din ka streak!</span>
+</div>
+</section>
+<!-- Summary Grid (Bento Style) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-grid mb-stack-lg">
+<!-- Total Videos -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-padding-card flex flex-col justify-between min-h-[120px]">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">video_library</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Videos</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">124</div>
+<div class="text-label-sm font-label-sm text-secondary">+12 this week</div>
+</div>
+</div>
+<!-- Paid -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-padding-card flex flex-col justify-between min-h-[120px]">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Paid</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">86</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Verified Tasks</div>
+</div>
+</div>
+<!-- Pending -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-padding-card flex flex-col justify-between min-h-[120px]">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Pending</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">38</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">In Review</div>
+</div>
+</div>
+<!-- Pending Earnings -->
+<div class="bg-primary text-on-primary rounded-xl p-padding-card flex flex-col justify-between min-h-[120px] shadow-sm">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-label-sm font-label-sm text-primary-fixed">Earnings</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md">PKR 12.5k</div>
+<div class="text-label-sm font-label-sm text-primary-fixed">Pending Payout</div>
+</div>
+</div>
+</div>
+<!-- Niche Summary Cards (Small Horizontal) -->
+<div class="flex flex-wrap gap-stack-md mb-stack-lg">
+<div class="flex-1 min-w-[160px] bg-white border border-outline-variant rounded-full px-4 py-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#f3e5f5] flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">functions</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Math</p>
+<p class="font-label-lg text-label-lg text-on-surface">42 Videos</p>
+</div>
+</div>
+<div class="flex-1 min-w-[160px] bg-white border border-outline-variant rounded-full px-4 py-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#e0f2f1] flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[18px]">biotech</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Science</p>
+<p class="font-label-lg text-label-lg text-on-surface">56 Videos</p>
+</div>
+</div>
+<div class="flex-1 min-w-[160px] bg-white border border-outline-variant rounded-full px-4 py-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#fff8e1] flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[18px]">history_edu</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">English</p>
+<p class="font-label-lg text-label-lg text-on-surface">26 Videos</p>
+</div>
+</div>
+</div>
+<!-- Analytics Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg">
+<!-- Daily Uploads Line Chart Style -->
+<div class="bg-surface border border-outline-variant rounded-xl p-padding-card">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-lg text-label-lg text-on-surface">Daily Upload Frequency</h3>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<div class="relative h-48 w-full flex items-end justify-between px-2 overflow-hidden">
+<!-- Fake Line Background -->
+<svg class="absolute inset-0 h-full w-full" preserveaspectratio="none">
+<path d="M0 160 Q 40 140, 80 150 T 160 100 T 240 120 T 320 60 T 400 80" fill="none" stroke="#2f007a" stroke-width="3"></path>
+<circle cx="80" cy="150" fill="#2f007a" r="4"></circle>
+<circle cx="160" cy="100" fill="#2f007a" r="4"></circle>
+<circle cx="320" cy="60" fill="#2f007a" r="4"></circle>
+</svg>
+<div class="flex w-full justify-between mt-auto pt-4 border-t border-outline-variant">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Mon</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Tue</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Wed</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Thu</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Fri</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sat</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+</div>
+<!-- Weekly Niche Bar Chart -->
+<div class="bg-surface border border-outline-variant rounded-xl p-padding-card">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-lg text-label-lg text-on-surface">Weekly Niche Distribution</h3>
+<div class="flex gap-2">
+<div class="flex items-center gap-1"><div class="w-2 h-2 rounded-full bg-primary"></div><span class="text-[10px]">Math</span></div>
+<div class="flex items-center gap-1"><div class="w-2 h-2 rounded-full bg-secondary"></div><span class="text-[10px]">Science</span></div>
+</div>
+</div>
+<div class="flex items-end justify-between h-48 gap-3 px-4">
+<div class="flex flex-col gap-1 w-full items-center">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="bg-primary w-3 h-24 rounded-t-sm"></div>
+<div class="bg-secondary w-3 h-32 rounded-t-sm"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2">W1</span>
+</div>
+<div class="flex flex-col gap-1 w-full items-center">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="bg-primary w-3 h-36 rounded-t-sm"></div>
+<div class="bg-secondary w-3 h-20 rounded-t-sm"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2">W2</span>
+</div>
+<div class="flex flex-col gap-1 w-full items-center">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="bg-primary w-3 h-28 rounded-t-sm"></div>
+<div class="bg-secondary w-3 h-40 rounded-t-sm"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2">W3</span>
+</div>
+<div class="flex flex-col gap-1 w-full items-center">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="bg-primary w-3 h-32 rounded-t-sm"></div>
+<div class="bg-secondary w-3 h-16 rounded-t-sm"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2">W4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Section -->
+<div class="mt-stack-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Recent Submissions</h3>
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-padding-card flex items-center justify-between border-b border-surface-container">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A cinematic close-up of a student's hands solving complex calculus equations on a modern digital tablet. The room is softly lit with warm amber tones, creating a focused and studious atmosphere. The interface of the app is sleek and corporate, with deep purple accents and high-contrast text. Minimalist workspace background with soft focus on a coffee mug and stationery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5YoSIv6zfeergDpm99abjinsNgXScXwDxeduO1km2fN3X4hWmeGGCQmBJfWWNA81hux2A_Tda7R7L3ZH9qUcLHmjFNmkgmyoCqa00jIIEm4kxI-8zrIP7pspDQho4k3D1lrUokWpeZYH3lwk_5YM3Cuh5akQO63u13nsHXLkxKQUKfBIkq__hOhCjkNPXFyLUUzbkVq5j1aFDGU1CA30s6r3saZ_9VmEUrpNPN9n4q3htzjz5FsRxk6qoxWCr7DeLOtsFrAGU9u4"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Calculus III: Chain Rule Part 2</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Submitted 2 hours ago • Math</p>
+</div>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm">Under Review</div>
+</div>
+<div class="p-padding-card flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean and professional scientific laboratory setting with high-end glassware and a digital microscope. The lighting is crisp and cool-toned, emphasizing a scholarly and precise environment. Scientific diagrams and molecular structures are subtly visible on a secondary screen. The overall aesthetic is modern and corporate with teal and soft gray color tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5eTliV5vpWlVcg6Th5ayIghye4GJWts8yEPBhqK6eb_XV3IoyqbhjC07Q6a5skdTakjWSJLgUU9CkGOEkEYsLQPLuU9GQzCvZWVzHqBNn9cmaK58QwFaL0IcHpz3lkVS-EByV9cohP1vv2slFbHEuIbLxqi9APcyZwtQszD-ees5xFlGO62qOD28pax4vzhQt3RnThLnB5L8j1l3khUIbkYayXbMCS67KQExqmUf1ZMYUmmerIjEKH3d45qFvJLg6AQq8iSN7hHI"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Organic Chemistry Fundamentals</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Submitted Yesterday • Science</p>
+</div>
+</div>
+<div class="bg-green-100 text-green-800 px-3 py-1 rounded-full font-label-sm">Approved</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-sm z-50">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed rounded-xl px-3 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-sm text-label-sm">Upload</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-label-sm text-label-sm">Videos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm">Payments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+</nav>
+</body></html>
