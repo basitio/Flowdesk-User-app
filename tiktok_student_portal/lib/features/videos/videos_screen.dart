@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../../core/app_provider.dart';
 import '../../core/app_colors.dart';
 import '../../models/app_models.dart';
-import '../../widgets/shared_widgets.dart';
 import '../../widgets/app_top_bar.dart';
 
 class VideosScreen extends StatelessWidget {
@@ -212,7 +211,11 @@ class _VideoCard extends StatelessWidget {
           const SizedBox(height: 8),
           GestureDetector(
             onTap: () async {
-              final uri = Uri.parse('https://${video.link}');
+              String url = video.link;
+              if (!url.startsWith('http')) {
+                url = 'https://$url';
+              }
+              final uri = Uri.parse(url);
               if (await canLaunchUrl(uri)) await launchUrl(uri, mode: LaunchMode.externalApplication);
             },
             child: Text(

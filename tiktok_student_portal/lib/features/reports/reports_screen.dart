@@ -5,7 +5,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_colors.dart';
 import '../../core/app_provider.dart';
-import '../../mock_data/mock_data.dart';
 import '../../widgets/app_top_bar.dart';
 import '../../widgets/shared_widgets.dart';
 
@@ -98,7 +97,7 @@ class ReportsScreen extends StatelessWidget {
                         Text('Avg Videos / Week',
                             style: GoogleFonts.poppins(fontSize: 13, color: Colors.white.withValues(alpha: 0.8))),
                         const SizedBox(height: 4),
-                        Text('5.8',
+                        Text(provider.avgVideosPerWeek.toStringAsFixed(1),
                             style: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.w800, color: Colors.white)),
                       ],
                     ),
@@ -137,7 +136,7 @@ class ReportsScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 20),
-                    HeatmapGrid(data: MockData.uploadActivity),
+                    HeatmapGrid(data: provider.uploadActivity),
                   ],
                 ),
               ).animate().fade(delay: 400.ms),
@@ -172,7 +171,7 @@ class ReportsScreen extends StatelessWidget {
                               sideTitles: SideTitles(
                                 showTitles: true,
                                 getTitlesWidget: (value, meta) {
-                                  const labels = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+                                  final labels = provider.earningsTrendLabels;
                                   if (value.toInt() >= 0 && value.toInt() < labels.length) {
                                     return Padding(
                                       padding: const EdgeInsets.only(top: 8),
@@ -185,8 +184,8 @@ class ReportsScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          barGroups: MockData.earningsTrend.asMap().entries.map((e) {
-                            final isMax = e.value == MockData.earningsTrend.reduce((a, b) => a > b ? a : b);
+                          barGroups: provider.earningsTrend.asMap().entries.map((e) {
+                            final isMax = e.value == provider.earningsTrend.reduce((a, b) => a > b ? a : b);
                             return BarChartGroupData(
                               x: e.key,
                               barRods: [
@@ -309,7 +308,7 @@ class _CurrentCycleCard extends StatelessWidget {
                 child: Container(
                   height: 10,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [AppColors.primary, AppColors.primaryLight]),
+                    gradient: const LinearGradient(colors: [AppColors.primary, AppColors.primaryLight]),
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),

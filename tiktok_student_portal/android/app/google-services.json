@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "96509162201",
+    "project_id": "umairautomation-4ecb9",
+    "storage_bucket": "umairautomation-4ecb9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:96509162201:android:3b95ab344df02a77b084c8",
+        "android_client_info": {
+          "package_name": "com.tiktok.tiktok_student_portal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn__UYiSVt4tBtcjFjFKTFzOGAzQOn8Jw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

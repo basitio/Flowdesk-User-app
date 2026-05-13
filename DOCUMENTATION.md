@@ -1,4 +1,5 @@
-# TikTok Automation Platform — Complete Documentation
+ # User app
+ # TikTok Automation Platform — Complete Documentation
 
 ## Table of Contents
 

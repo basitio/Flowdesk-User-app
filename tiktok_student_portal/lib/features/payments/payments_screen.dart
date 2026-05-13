@@ -333,7 +333,7 @@ class CycleCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.video_library_rounded, size: 12, color: AppColors.textTertiary),
+                          const Icon(Icons.video_library_rounded, size: 12, color: AppColors.textTertiary),
                           const SizedBox(width: 4),
                           Text('${cycle.videoCount} Videos',
                               style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textTertiary)),

@@ -5,7 +5,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_colors.dart';
 import '../../core/app_provider.dart';
-import '../../mock_data/mock_data.dart';
 import '../../models/app_models.dart';
 import '../../widgets/app_top_bar.dart';
 import '../../widgets/shared_widgets.dart';
@@ -123,11 +122,11 @@ class HomeScreen extends StatelessWidget {
                                 getTitlesWidget: (value, meta) {
                                   if (value % 1 != 0) return const SizedBox.shrink();
                                   final idx = value.toInt();
-                                  if (idx < 0 || idx >= MockData.dayLabels.length) return const SizedBox.shrink();
+                                  if (idx < 0 || idx >= AppProvider.dayLabels.length) return const SizedBox.shrink();
                                   return Padding(
                                     padding: const EdgeInsets.only(top: 8.0),
                                     child: Text(
-                                      MockData.dayLabels[idx],
+                                      AppProvider.dayLabels[idx],
                                       style: GoogleFonts.poppins(fontSize: 10, color: AppColors.textTertiary),
                                     ),
                                   );
@@ -138,7 +137,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                           lineBarsData: [
                             LineChartBarData(
-                              spots: MockData.dailyFrequency.asMap().entries.map((e) => FlSpot(e.key.toDouble(), e.value)).toList(),
+                              spots: provider.dailyFrequency.asMap().entries.map((e) => FlSpot(e.key.toDouble(), e.value)).toList(),
                               isCurved: true,
                               color: AppColors.primary,
                               barWidth: 3,
@@ -284,7 +283,7 @@ class _CurrentCycleCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${cycle.startDate.day} - ${cycle.endDate.day} Oct',
+                    '${cycle.startDate.day} - ${cycle.endDate.day} ${_getMonthName(cycle.startDate)}',
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       color: AppColors.textTertiary,
@@ -449,4 +448,9 @@ class _VideoSubmissionCard extends StatelessWidget {
       ),
     );
   }
+}
+
+String _getMonthName(DateTime dt) {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return months[dt.month - 1];
 }

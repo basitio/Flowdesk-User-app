@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:go_router/go_router.dart';
 import '../../core/app_colors.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_provider.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -18,6 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _rememberMe = false;
   bool _obscurePassword = true;
   bool _isLoggingIn = false;
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -27,14 +28,30 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _signIn() async {
-    setState(() => _isLoggingIn = true);
-    
-    // Simulate network delay
-    await Future.delayed(const Duration(milliseconds: 1200));
-    
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+
+    if (email.isEmpty || password.isEmpty) {
+      setState(() => _errorMessage = 'Please enter your email and password.');
+      return;
+    }
+
+    setState(() {
+      _isLoggingIn = true;
+      _errorMessage = null;
+    });
+
+    final error = await context.read<AppProvider>().signInWithEmail(email, password);
+
     if (mounted) {
-      context.read<AppProvider>().login();
-      context.go('/home');
+      if (error != null) {
+        setState(() {
+          _isLoggingIn = false;
+          _errorMessage = error;
+        });
+      }
+      // On success the authStateChanges stream fires → AppProvider.isLoggedIn = true
+      // → go_router redirect automatically pushes to /home.
     }
   }
 
@@ -155,7 +172,32 @@ class _LoginScreenState extends State<LoginScreen> {
                             style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textSecondary)),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
+
+                    // Error message
+                    if (_errorMessage != null)
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        margin: const EdgeInsets.only(bottom: 12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFEF2F2),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: const Color(0xFFFCA5A5)),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.error_outline_rounded, color: Color(0xFFDC2626), size: 18),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                _errorMessage!,
+                                style: GoogleFonts.poppins(fontSize: 13, color: const Color(0xFFDC2626)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
 
                     // Sign In button
                     SizedBox(
@@ -205,9 +247,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Text('New student? ',
                       style: GoogleFonts.poppins(fontSize: 14, color: AppColors.textTertiary)),
-                  Text('Request Access',
-                      style: GoogleFonts.poppins(
-                          fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                  GestureDetector(
+                    onTap: () => context.push('/register'),
+                    child: Text('Register Now',
+                        style: GoogleFonts.poppins(
+                            fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                  ),
                 ],
               ),
               const SizedBox(height: 24),

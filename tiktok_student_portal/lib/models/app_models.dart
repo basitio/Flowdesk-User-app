@@ -1,5 +1,6 @@
 import '../core/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 enum NicheType { math, science, history, literature, tech, food, lifestyle, education, technology, finance, english }
 
@@ -26,6 +27,33 @@ const Map<NicheType, NicheInfo> nicheInfoMap = {
   NicheType.english: NicheInfo(name: 'English', color: AppColors.literatureColor, bgColor: AppColors.literatureBg, icon: '📝'),
 };
 
+/// Safely parse a NicheType from a Firestore string value.
+NicheType nicheFromString(String? value) {
+  if (value == null) return NicheType.education;
+  return NicheType.values.firstWhere(
+    (e) => e.name == value,
+    orElse: () => NicheType.education,
+  );
+}
+
+/// Safely parse a VideoStatus from a Firestore string value.
+VideoStatus videoStatusFromString(String? value) {
+  if (value == null) return VideoStatus.pending;
+  return VideoStatus.values.firstWhere(
+    (e) => e.name == value,
+    orElse: () => VideoStatus.pending,
+  );
+}
+
+/// Safely parse a PaymentCycleStatus from a Firestore string value.
+PaymentCycleStatus cycleStatusFromString(String? value) {
+  if (value == null) return PaymentCycleStatus.pending;
+  return PaymentCycleStatus.values.firstWhere(
+    (e) => e.name == value,
+    orElse: () => PaymentCycleStatus.pending,
+  );
+}
+
 enum VideoStatus { paid, pending, underReview, approved, rejected }
 
 enum PaymentCycleStatus { paid, pending, processing }
@@ -48,6 +76,44 @@ class VideoModel {
     this.amount = 100,
     this.title,
   });
+
+  /// Construct a [VideoModel] from a Firestore document snapshot.
+  factory VideoModel.fromFirestore(DocumentSnapshot doc) {
+    final data = doc.data() as Map<String, dynamic>;
+    return VideoModel(
+      id: doc.id,
+      niche: nicheFromString(data['niche'] as String?),
+      link: (data['link'] as String?) ?? '',
+      dateTime: (data['dateTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      status: videoStatusFromString(data['status'] as String?),
+      amount: (data['amount'] as num?)?.toInt() ?? 100,
+      title: data['title'] as String?,
+    );
+  }
+
+  /// Construct a [VideoModel] from a Firestore map (e.g. embedded in a document).
+  factory VideoModel.fromMap(String id, Map<String, dynamic> data) {
+    return VideoModel(
+      id: id,
+      niche: nicheFromString(data['niche'] as String?),
+      link: (data['link'] as String?) ?? '',
+      dateTime: (data['dateTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      status: videoStatusFromString(data['status'] as String?),
+      amount: (data['amount'] as num?)?.toInt() ?? 100,
+      title: data['title'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toFirestore() {
+    return {
+      'niche': niche.name,
+      'link': link,
+      'dateTime': Timestamp.fromDate(dateTime),
+      'status': status.name,
+      'amount': amount,
+      if (title != null) 'title': title,
+    };
+  }
 }
 
 class PaymentCycleModel {
@@ -70,6 +136,33 @@ class PaymentCycleModel {
     this.proofUrl,
     required this.videoIds,
   });
+
+  /// Construct a [PaymentCycleModel] from a Firestore document snapshot.
+  factory PaymentCycleModel.fromFirestore(DocumentSnapshot doc) {
+    final data = doc.data() as Map<String, dynamic>;
+    return PaymentCycleModel(
+      id: doc.id,
+      startDate: (data['startDate'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      endDate: (data['endDate'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      videoCount: (data['videoCount'] as num?)?.toInt() ?? 0,
+      totalAmount: (data['totalAmount'] as num?)?.toInt() ?? 0,
+      status: cycleStatusFromString(data['status'] as String?),
+      proofUrl: data['proofUrl'] as String?,
+      videoIds: List<String>.from(data['videoIds'] as List? ?? []),
+    );
+  }
+
+  Map<String, dynamic> toFirestore() {
+    return {
+      'startDate': Timestamp.fromDate(startDate),
+      'endDate': Timestamp.fromDate(endDate),
+      'videoCount': videoCount,
+      'totalAmount': totalAmount,
+      'status': status.name,
+      if (proofUrl != null) 'proofUrl': proofUrl,
+      'videoIds': videoIds,
+    };
+  }
 
   PaymentCycleModel copyWith({
     String? id,
@@ -109,51 +202,106 @@ class NichePerformance {
 }
 
 class StudentModel {
+  final String id;
   final String name;
   final String avatarInitials;
+  final String email;
   final List<NicheVideoCount> nicheVideos;
   final int streakDays;
+  final DateTime? lastUploadDate;
   final List<PaymentCycleModel> paymentCycles;
 
   const StudentModel({
+    required this.id,
     required this.name,
     required this.avatarInitials,
+    this.email = '',
     required this.nicheVideos,
     required this.streakDays,
+    this.lastUploadDate,
     this.paymentCycles = const [],
   });
 
+  /// Construct a [StudentModel] from a Firestore document snapshot.
+  /// Payment cycles must be loaded separately (sub-collection).
+  factory StudentModel.fromFirestore(DocumentSnapshot doc, {List<PaymentCycleModel> cycles = const []}) {
+    final data = doc.data() as Map<String, dynamic>;
+    final name = (data['name'] as String?) ?? 'Student';
+    final lastUpload = (data['lastUploadDate'] as Timestamp?)?.toDate();
+
+    // Calculate streak from lastUploadDate
+    int streak = 0;
+    if (lastUpload != null) {
+      final diff = DateTime.now().difference(lastUpload).inDays;
+      streak = diff <= 1 ? (data['streakDays'] as num?)?.toInt() ?? 0 : 0;
+    }
+
+    // Build nicheVideos from map in document
+    final nicheMap = data['nicheCounts'] as Map<String, dynamic>? ?? {};
+    final nicheVideos = nicheMap.entries.map((e) {
+      return NicheVideoCount(
+        niche: nicheFromString(e.key),
+        count: (e.value as num?)?.toInt() ?? 0,
+      );
+    }).toList();
+
+    return StudentModel(
+      id: doc.id,
+      name: name,
+      avatarInitials: _initials(name),
+      email: (data['email'] as String?) ?? '',
+      nicheVideos: nicheVideos,
+      streakDays: streak,
+      lastUploadDate: lastUpload,
+      paymentCycles: cycles,
+    );
+  }
+
+  static String _initials(String name) {
+    final parts = name.trim().split(' ');
+    if (parts.length >= 2) {
+      return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
+    }
+    return name.isNotEmpty ? name[0].toUpperCase() : '?';
+  }
+
   StudentModel copyWith({
+    String? id,
     String? name,
     String? avatarInitials,
+    String? email,
     List<NicheVideoCount>? nicheVideos,
     int? streakDays,
+    DateTime? lastUploadDate,
     List<PaymentCycleModel>? paymentCycles,
   }) {
     return StudentModel(
+      id: id ?? this.id,
       name: name ?? this.name,
       avatarInitials: avatarInitials ?? this.avatarInitials,
+      email: email ?? this.email,
       nicheVideos: nicheVideos ?? this.nicheVideos,
       streakDays: streakDays ?? this.streakDays,
+      lastUploadDate: lastUploadDate ?? this.lastUploadDate,
       paymentCycles: paymentCycles ?? this.paymentCycles,
     );
   }
 
-  int get totalVideos => paymentCycles.fold(0, (sum, c) => sum + c.videoCount);
+  int get totalVideos => paymentCycles.fold(0, (acc, c) => acc + c.videoCount);
   int get paidVideos => paymentCycles
       .where((c) => c.status == PaymentCycleStatus.paid)
-      .fold(0, (sum, c) => sum + c.videoCount);
+      .fold(0, (acc, c) => acc + c.videoCount);
   int get pendingVideos => paymentCycles
       .where((c) => c.status != PaymentCycleStatus.paid)
-      .fold(0, (sum, c) => sum + c.videoCount);
+      .fold(0, (acc, c) => acc + c.videoCount);
 
-  int get totalEarnings => paymentCycles.fold(0, (sum, c) => sum + c.totalAmount);
+  int get totalEarnings => paymentCycles.fold(0, (acc, c) => acc + c.totalAmount);
   int get totalReceived => paymentCycles
       .where((c) => c.status == PaymentCycleStatus.paid)
-      .fold(0, (sum, c) => sum + c.totalAmount);
+      .fold(0, (acc, c) => acc + c.totalAmount);
   int get totalPending => paymentCycles
       .where((c) => c.status != PaymentCycleStatus.paid)
-      .fold(0, (sum, c) => sum + c.totalAmount);
+      .fold(0, (acc, c) => acc + c.totalAmount);
 }
 
 class NicheVideoCount {

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../features/auth/login_screen.dart';
+import '../features/auth/registration_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/upload/upload_screen.dart';
 import '../features/videos/videos_screen.dart';
@@ -16,15 +16,16 @@ class AppRouter {
       refreshListenable: provider,
       redirect: (context, state) {
         final isLoggedIn = provider.isLoggedIn;
-        final isLoggingIn = state.uri.toString() == '/login';
+        final isAuthPath = state.uri.toString() == '/login' || state.uri.toString() == '/register';
 
-        if (!isLoggedIn && !isLoggingIn) return '/login';
-        if (isLoggedIn && isLoggingIn) return '/home';
+        if (!isLoggedIn && !isAuthPath) return '/login';
+        if (isLoggedIn && isAuthPath) return '/home';
 
         return null;
       },
       routes: [
         GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+        GoRoute(path: '/register', builder: (_, __) => const RegistrationScreen()),
         ShellRoute(
           builder: (context, state, child) => AppShell(child: child),
           routes: [

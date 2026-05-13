@@ -1,0 +1,29 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "umairautomation-4ecb9",
+          "appId": "1:96509162201:android:3b95ab344df02a77b084c8",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "umairautomation-4ecb9",
+          "configurations": {
+            "android": "1:96509162201:android:3b95ab344df02a77b084c8",
+            "ios": "1:96509162201:ios:130991610203a7d8b084c8",
+            "macos": "1:96509162201:ios:130991610203a7d8b084c8",
+            "web": "1:96509162201:web:788d6c2aa61aa137b084c8",
+            "windows": "1:96509162201:web:b2cd6d83f89e94cab084c8"
+          }
+        }
+      }
+    }
+  }
+}
